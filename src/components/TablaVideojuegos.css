@@ -1,0 +1,138 @@
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.tabla-videojuegos {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.tabla-videojuegos thead {
+  background-color: #003791;
+  color: white;
+}
+
+.tabla-videojuegos th,
+.tabla-videojuegos td {
+    padding: 16px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    min-width: 140px;
+}
+
+.tabla-videojuegos th {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tabla-videojuegos tbody tr {
+  transition: background-color 0.3s ease;
+}
+
+.tabla-videojuegos tbody tr:hover {
+  background-color: #f1f5ff;
+}
+
+.progreso-contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.progreso-contenedor progress {
+  width: 120px;
+  height: 18px;
+  accent-color: #0070d1;
+}
+
+.progreso-contenedor span {
+  font-weight: bold;
+  color: #003791;
+}
+
+/* Diseño responsivo para celulares */
+@media screen and (max-width: 768px) {
+  .tabla-contenedor {
+    padding: 10px;
+  }
+
+  .tabla-videojuegos,
+  .tabla-videojuegos thead,
+  .tabla-videojuegos tbody,
+  .tabla-videojuegos th,
+  .tabla-videojuegos td,
+  .tabla-videojuegos tr {
+    display: block;
+  }
+
+  .tabla-videojuegos thead {
+    display: none;
+  }
+
+  .tabla-videojuegos tr {
+    margin-bottom: 20px;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .tabla-videojuegos td {
+    position: relative;
+    padding: 12px 12px 12px 48%;
+    text-align: right;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .tabla-videojuegos td:last-child {
+    border-bottom: none;
+  }
+
+  .tabla-videojuegos td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 12px;
+    width: 42%;
+    text-align: left;
+    font-weight: bold;
+    color: #003791;
+  }
+
+  .progreso-contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+  .progreso-contenedor progress {
+    width: 100px;
+  }
+}
+.disponible {
+  color: green;
+  font-weight: bold;
+}
+
+.agotado {
+  color: red;
+  font-weight: bold;
+}
+.porcentaje {
+  display: inline-block;
+  min-width: 45px;
+  white-space: nowrap;
+  font-weight: bold;
+  color: #003791;
+}
