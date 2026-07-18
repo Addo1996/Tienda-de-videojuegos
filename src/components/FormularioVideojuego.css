@@ -1,0 +1,179 @@
+/* ===============================
+   PÁGINA DEL FORMULARIO
+================================ */
+
+.pagina-formulario {
+    width: min(100% - 32px, 950px);
+    margin: 35px auto;
+}
+
+/* ===============================
+   ENCABEZADO
+================================ */
+
+.encabezado-formulario {
+    margin-bottom: 25px;
+    padding: 30px;
+    border-radius: 16px;
+    background-color: #ffffff;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.encabezado-formulario h1 {
+    margin: 0 0 8px;
+    color: #123f91;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.encabezado-formulario p {
+    margin: 0;
+    color: #64748b;
+}
+
+/* ===============================
+   FORMULARIO
+================================ */
+
+.formulario-videojuego {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    padding: 30px;
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+/* ===============================
+   CAMPOS
+================================ */
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo-formulario label,
+.campo-disponibilidad label {
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.campo-formulario input,
+.campo-formulario select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background-color: #ffffff;
+    color: #0f172a;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.campo-formulario input[type="range"] {
+    padding: 0;
+    cursor: pointer;
+}
+
+.campo-progreso {
+    grid-column: 1 / -1;
+}
+
+/* ===============================
+   DISPONIBILIDAD
+================================ */
+
+.campo-disponibilidad {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 9px;
+    background-color: #eff6ff;
+}
+
+.campo-disponibilidad input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* ===============================
+   BOTONES
+================================ */
+
+.acciones-formulario {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 5px;
+}
+
+.acciones-formulario button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.acciones-formulario button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.boton-guardar {
+    background-color: #123f91;
+    color: #ffffff;
+}
+
+.boton-cancelar {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+/* ===============================
+   DISEÑO RESPONSIVE
+================================ */
+
+@media (max-width: 700px) {
+    .pagina-formulario {
+        width: min(100% - 20px, 950px);
+        margin: 20px auto;
+    }
+
+    .formulario-videojuego {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .campo-progreso,
+    .campo-disponibilidad,
+    .acciones-formulario {
+        grid-column: auto;
+    }
+
+    .acciones-formulario {
+        flex-direction: column-reverse;
+    }
+
+    .acciones-formulario button {
+        width: 100%;
+    }
+}

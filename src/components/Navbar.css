@@ -1,0 +1,80 @@
+/* Barra principal de navegación */
+.navbar {
+  width: 100%;
+  background-color: #003791;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+/* Contenedor que limita el ancho y organiza el contenido */
+.navbar-contenido {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 16px 20px;
+
+  /* Coloca el logo y los enlaces uno al lado del otro */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Estilos del nombre o logo de la tienda */
+.navbar-logo {
+  margin: 0;
+  color: #ffffff;
+  font-size: 24px;
+}
+
+/* Contenedor de los enlaces */
+.navbar-enlaces {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Estilo general de cada enlace */
+.navbar-link {
+  padding: 10px 16px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+
+  /* Suaviza los cambios al pasar el mouse */
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Efecto cuando el cursor pasa sobre un enlace */
+.navbar-link:hover {
+  background-color: #0070d1;
+  transform: translateY(-2px);
+}
+
+/* Estilo aplicado automáticamente a la ruta activa */
+.navbar-link.activo {
+  background-color: #ffffff;
+  color: #003791;
+}
+
+/* Adaptación del Navbar para celulares */
+@media screen and (max-width: 600px) {
+
+  /* Coloca el logo y los enlaces verticalmente */
+  .navbar-contenido {
+    flex-direction: column;
+  }
+
+  /* Centra los enlaces y permite que bajen de línea */
+  .navbar-enlaces {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Centra el texto dentro de cada enlace */
+  .navbar-link {
+    text-align: center;
+  }
+}

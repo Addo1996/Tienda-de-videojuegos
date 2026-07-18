@@ -1,26 +1,147 @@
+// ===============================
+// IMPORTACIONES
+// ===============================
 import { useState } from "react";
+import {
+  Routes,
+  Route,
+  useNavigate,
+} from "react-router-dom";
+
 import videojuegosData from "./data/videojuegos";
+
+import Navbar from "./components/Navbar";
 import TablaVideojuegos from "./components/TablaVideojuegos";
+import FormularioVideojuego from "./components/FormularioVideojuego";
+import PaginaNoEncontrada from "./components/PaginaNoEncontrada";
+
 import "./App.css";
 
+// ===============================
+// COMPONENTE PRINCIPAL
+// Administra el estado, las funciones CRUD
+// y las rutas de la aplicación.
+// ===============================
 function App() {
-  const [videojuegos] = useState(videojuegosData);
+  // ===============================
+  // ESTADO PRINCIPAL Y NAVEGACIÓN
+  // ===============================
+  const [videojuegos, setVideojuegos] = useState(videojuegosData);
+  const navigate = useNavigate();
+
+  // ===============================
+  // AGREGAR VIDEOJUEGO
+  // ===============================
+  function agregarVideojuego(nuevoVideojuego) {
+    const videojuegoConId = {
+      ...nuevoVideojuego,
+      id: Date.now(),
+    };
+
+    setVideojuegos([...videojuegos, videojuegoConId]);
+  }
+
+  // ===============================
+  // ELIMINAR VIDEOJUEGO
+  // ===============================
+  function eliminarVideojuego(id) {
+    const confirmar = window.confirm(
+      "¿Estás seguro de que deseas eliminar este videojuego?"
+    );
+
+    if (!confirmar) {
+      return;
+    }
+
+    const videojuegosActualizados = videojuegos.filter(
+      (videojuego) => videojuego.id !== id
+    );
+
+    setVideojuegos(videojuegosActualizados);
+  }
+
+  // ===============================
+  // EDITAR VIDEOJUEGO
+  // Envía el videojuego seleccionado
+  // al formulario mediante el estado de la ruta.
+  // ===============================
+  function editarVideojuego(videojuego) {
+    navigate("/nuevo", {
+      state: {
+        videojuego,
+      },
+    });
+  }
+
+  // ===============================
+  // ACTUALIZAR VIDEOJUEGO
+  // Reemplaza los datos del registro que
+  // tenga el mismo ID.
+  // ===============================
+  function actualizarVideojuego(videojuegoActualizado) {
+    const videojuegosActualizados = videojuegos.map((videojuego) =>
+      videojuego.id === videojuegoActualizado.id
+        ? videojuegoActualizado
+        : videojuego
+    );
+
+    setVideojuegos(videojuegosActualizados);
+  }
 
   return (
-    <main className="app">
+    <>
+      <Navbar />
 
-      <section className="encabezado">
-        <h1>Tienda de Videojuegos PlayStation</h1>
+      <Routes>
+        {/* ===============================
+            RUTA PRINCIPAL
+            Muestra el inventario.
+        =============================== */}
+        <Route
+          path="/"
+          element={
+            <main className="app">
+              <section className="encabezado">
+                <h1>Tienda de Videojuegos PlayStation</h1>
 
-        <p>
-          Catálogo de videojuegos para PlayStation 4 y PlayStation 5.
-        </p>
-      </section>
+                <p>
+                  Catálogo de videojuegos para PlayStation 4 y PlayStation 5.
+                </p>
+              </section>
 
-      <TablaVideojuegos videojuegos={videojuegos} />
+              <TablaVideojuegos
+                videojuegos={videojuegos}
+                onEliminar={eliminarVideojuego}
+                onEditar={editarVideojuego}
+              />
+            </main>
+          }
+        />
 
-    </main>
+        {/* ===============================
+            RUTA DEL FORMULARIO
+            Se utilizará para registrar y editar.
+        =============================== */}
+        <Route
+          path="/nuevo"
+          element={
+            <FormularioVideojuego
+              onAgregar={agregarVideojuego}
+              onActualizar={actualizarVideojuego}
+            />
+          }
+        />
+
+        <Route
+          path="*"
+          element={<PaginaNoEncontrada />}
+        />
+      </Routes>
+    </>
   );
 }
 
+// ===============================
+// EXPORTACIÓN
+// ===============================
 export default App;
