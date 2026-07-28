@@ -14,8 +14,15 @@ import Navbar from "./components/Navbar";
 import TablaVideojuegos from "./components/TablaVideojuegos";
 import FormularioVideojuego from "./components/FormularioVideojuego";
 import PaginaNoEncontrada from "./components/PaginaNoEncontrada";
+// ===============================
+// NOTIFICACIONES
+// ===============================
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 import "./App.css";
+
+
 
 // ===============================
 // COMPONENTE PRINCIPAL
@@ -60,6 +67,7 @@ function App() {
     };
 
     setVideojuegos([...videojuegos, videojuegoConId]);
+    toast.success("Videojuego registrado correctamente.");
   }
 
   // ===============================
@@ -79,6 +87,7 @@ function App() {
     );
 
     setVideojuegos(videojuegosActualizados);
+    toast.error("Videojuego eliminado.");
   }
 
   // ===============================
@@ -107,6 +116,7 @@ function App() {
     );
 
     setVideojuegos(videojuegosActualizados);
+    toast.info("Videojuego actualizado correctamente.");
   }
 
   return (
@@ -158,6 +168,19 @@ function App() {
           element={<PaginaNoEncontrada />}
         />
       </Routes>
+      {/* ===============================
+        CONTENEDOR DE NOTIFICACIONES
+      ================================ */}
+      <ToastContainer
+        position="top-right"
+        autoClose={2500}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        pauseOnHover
+        draggable
+        theme="colored"
+      />
     </>
   );
 }
