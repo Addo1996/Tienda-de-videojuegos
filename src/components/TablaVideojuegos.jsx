@@ -26,6 +26,8 @@ function TablaVideojuegos({
                         <th>Género</th>
                         <th>Plataforma</th>
                         <th>Lanzamiento</th>
+                        <th>Sinopsis</th>
+                        <th>Calificación</th>
                         <th>Precio</th>
                         <th>Disponibilidad</th>
                         <th>Progreso</th>
@@ -53,6 +55,16 @@ function TablaVideojuegos({
 
                             <td data-label="Lanzamiento">
                                 {juego.lanzamiento}
+                            </td>
+
+                            <td data-label="Sinopsis">
+                                {juego.sinopsis || "Sin descripción"}
+                            </td>
+
+                            <td data-label="Calificación">
+                                {juego.calificacion
+                                    ? `${juego.calificacion}/100`
+                                    : "Sin calificación"}
                             </td>
 
                             <td data-label="Precio">

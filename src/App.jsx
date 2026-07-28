@@ -1,7 +1,7 @@
 // ===============================
 // IMPORTACIONES
 // ===============================
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Routes,
   Route,
@@ -24,10 +24,31 @@ import "./App.css";
 // ===============================
 function App() {
   // ===============================
-  // ESTADO PRINCIPAL Y NAVEGACIÓN
+  // ESTADO PRINCIPAL
+  // Recupera los videojuegos guardados.
+  // Si no existen datos, utiliza la lista inicial.
   // ===============================
-  const [videojuegos, setVideojuegos] = useState(videojuegosData);
+  const [videojuegos, setVideojuegos] = useState(() => {
+    const videojuegosGuardados =
+      localStorage.getItem("videojuegos");
+
+    return videojuegosGuardados
+      ? JSON.parse(videojuegosGuardados)
+      : videojuegosData;
+  });
   const navigate = useNavigate();
+
+  // ===============================
+  // PERSISTENCIA EN LOCALSTORAGE
+  // Guarda automáticamente la lista cada vez
+  // que se agrega, edita o elimina un videojuego.
+  // ===============================
+  useEffect(() => {
+    localStorage.setItem(
+      "videojuegos",
+      JSON.stringify(videojuegos)
+    );
+  }, [videojuegos]);
 
   // ===============================
   // AGREGAR VIDEOJUEGO

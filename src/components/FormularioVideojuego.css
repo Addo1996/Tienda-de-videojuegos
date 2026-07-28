@@ -149,6 +149,18 @@
 }
 
 /* ===============================
+   MENSAJES DE ERROR
+================================ */
+
+.error-mensaje {
+    display: block;
+    color: #dc2626;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* ===============================
    DISEÑO RESPONSIVE
 ================================ */
 
